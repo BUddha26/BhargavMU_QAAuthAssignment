@@ -1,0 +1,12 @@
+SetID,Category,Name,Email,Password,ConfirmPassword,ExpectedResult,Notes
+TD-01,Valid User,Bhargav MU,bhargav.mu@test.com,Passw0rd1234,Passw0rd1234,201 Created,Standard valid registration
+TD-02,Valid User,Rahul Kumar,rahul.kumar@test.com,SecurePass123,SecurePass123,201 Created,Standard valid registration
+TD-03,Duplicate Email,Akhil R,bhargav.mu@test.com,AnotherPass123,AnotherPass123,409 Conflict,Email already exists
+TD-04,"Duplicate Email 
+(Case Variant)",Akhil Raj,BHARGAV.MU@TEST.COM,AnotherPass456,AnotherPass456,409 Conflict,Email comparison should be case-insensitive
+TD-05,Invalid Email Format,Sneha P,snehagmail.com,Passw0rd1234,Passw0rd1234,400 Bad Request,Missing @ symbol
+TD-06,Invalid Email Format,Manoj K,manoj@@test.com,Passw0rd1234,Passw0rd1234,400 Bad Request,Invalid email format
+TD-07,Weak Password,Anita R,anita@test.com,Short123,Short123,400 Bad Request,Password below 12 characters
+TD-08,Weak Password,Vikram S,vikram@test.com,passwordonly,passwordonly,400 Bad Request,Password contains only letters
+TD-09,Special/Unicode Characters,­¾°Í—µ,bhargav.kn@test.com,Passw0rd1234,Passw0rd1234,201 Created,Tests Unicode characters in the Name field
+TD-10,Leading/Trailing Spaces,Meera S,""" meera@test.com """,Passw0rd1234,Passw0rd1234,201 Created,Tests trimming of leading and trailing spaces
